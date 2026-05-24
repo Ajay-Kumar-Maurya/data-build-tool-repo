@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: bronze_customer #  Must match the filename of a model -- including case sensitivity.
+    config:
+        materialized: view
+  - name: temp_table1 #  Must match the filename of a model -- including case sensitivity.
+    config:
+        materialized: table

@@ -1,0 +1,13 @@
+DBT :-
+Used for transformation
+Provides modularity in our code
+It makes code re-usable
+Allows templating feature via Jinja template
+
+DBT Platforms :-
+a) DBT Core :- Open source tool for DBT [Just like Apache Spark]
+b) DBT Cloud :- Managed Platform built on top of DBT Core [Just like Databricks]
+c) DBT Canvas :- It is a feature that is available on DBT Cloud. Drag and Drop Feature to perform transformation.
+
+DBT doesn't have any compute. It uses compute from warehousing tools like Databricks, Snowflake, Redshift, BigQuery etc.
+

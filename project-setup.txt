@@ -1,0 +1,51 @@
+0. Open Command Prompt and Navigate to the root of project folder in terminal
+
+1. Create Virtual Environment :-
+    python -m venv dbt-core-env
+
+2. Activate Virtual Environment :-
+    .\dbt-core-env\Scripts\activate
+
+3. Install dbt-core
+    pip install dbt-core
+
+4. Install dbt-adapter for your warehouse:-
+    pip install dbt-databricks  [For Databricks]
+    pip install dbt-snowflake  [For Snowflake]
+
+5. Check dbt version
+    dbt --version
+
+6. Install VS Code Extension
+    `Power User For DBT`
+
+7. Configure that Extension, but Do not use their AI chatbot [It's not free.]
+=====================================================
+Setting Up dbt project =>
+1. dbt init <project-name>
+    dbt init dbt_data_modeling [my project]
+
+2. test the connection =>
+    a) navigate to your dbt project folder
+    b) Run "dbt debug"
+
+You can create multiple dbt project in the same environment.
+Step 1:- Navigate to root of your folder in terminal
+Step 2:- Run below Command
+    dbt init <project-1>
+    dbt init <project-2>
+    dbt init <project-3>
+
+
+=============================================================
+Things to keep in mind :- [Get these details of your SQL warehouse which you want to use with dbt]
+host :- <server hostname of your sql warehouse>
+http_path :- <http_path of your sql warehouse>
+
+
+
+=============================================================
+dbt run
+dbt debug
+dbt test
+dbt docs serve [It shows DAG of your model on browser]

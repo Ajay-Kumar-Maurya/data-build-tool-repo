@@ -1,0 +1,79 @@
+Macro =>
+A macro in dbt is a reusable block of Jinja + SQL code that is executed at compile time to generate SQL dynamically.
+
+DBT provides some built-in macros. We can create custom macros also.
+jinja-sql files created inside macros folder.
+If we want to override their default definitions, we need to write code for that macro with same name.
+File name can be anything, but macro name should be same.
+This is called Macro Overriding.
+
+Q. How dbt finds macro?
+Ans.    dbt:
+    Scans the macros/ folder
+    Registers all macros
+    If it sees a macro with built-in macro name, it overrides the default definition.
+
+You never explicitly call it, dbt calls it internally.
+
+
+Some Important Built-in Macros :-
+1. generate_schema_name
+    Controls which schema your models are built in
+    Why override:
+        Separate dev / prod schemas
+        Separate teams
+        Add prefixes/suffixes
+    e.g. dev_bronze, prod_gold, finance_bronze, provider_bronze
+2. generate_database_name
+    Controls which database/catalog is used
+    Why override:
+        Multi-environment setup
+        Different databases for dev/prod
+    e.g. 
+3. generate_alias_name
+    Controls final table/view name
+    Default:
+        model filename = table name
+    Why override:
+        add prefixes
+        enforce naming conventions
+    e.g. stg_customers, staging_customers
+4. materialization
+    Defines how models are built
+    Why override:
+        To customize behavior of:
+            - incremental loads
+            - table creation
+    e.g. table, view, incremental, ephemeral, materialized_view 
+5. create_table_as (adapter-specific or platform-specific)
+    Controls how tables are created in your warehouse
+    Why override:
+        optimize for:
+            Databricks (Delta tables)
+            partitioning
+            clustering
+6. drop_relation
+    Controls how dbt drops tables/views
+    Why override:
+        customize cleanup logic
+        handle edge cases in warehouses
+7. snapshot macros
+    Controls snapshot behavior (slowly changing dimensions)
+    Why override:
+        customize change tracking logic
+8. test macros (generic tests)
+    Defines reusable tests
+    Why override/create:
+        custom validations
+        business rules
+
+
+
+Custom Macros :-
+We can create custom macros also. It is good to know, when to use custom macro.
+1. Repeated SQL logic
+2. Standardizing transformations
+3. Dynamic SQL (loops, conditions)
+4. Reusable business logic
+
+

@@ -1,0 +1,15 @@
+When we set environment variable, dotenv sets all environment in upper case.
+
+If you try to read environment in lower_case, it might not work for work.
+When you try to read environment variable, read it in uppper case always.
+
+
+Command to run macro with environment variables =>
+    dotenv run -- dbt run-operation <macro-name>
+
+
+Note :-
+Always read your environment variable in upper case.
+Dotenv always sets them in upper case, doesn't matter how you have specified it in your .env file.
+
+Always try to print your environment variable, if it's not working.

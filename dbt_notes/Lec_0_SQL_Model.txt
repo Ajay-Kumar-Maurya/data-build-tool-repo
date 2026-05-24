@@ -1,0 +1,44 @@
+A SQL model is a select statement. Models are defined in .sql files (typically in your models directory):
+    • Each .sql file contains one model / select statement
+    • The model name is inherited from the filename and must match the filename of a model — including case sensitivity.
+    • Any mismatched casing can prevent dbt from applying configurations correctly and may affect metadata in Catalog.
+    • We strongly recommend using underscores for model names, not dots. For example, use models/my_model.sql instead of models/my.model.sql.
+    • Models can be nested in subdirectories within the models directory.
+
+When you execute the dbt run command, dbt will build your model by wrapping it in a create view as or create table as statement.
+When you execute dbt run, dbt will build your model in your target schema.
+
+
+By default dbt will:
+    Create models as views
+    Build models in a target schema you define
+    Use your file name as the view or table name in the database
+You can use configurations to change any of these behaviors.
+
+
+Q. How can I see the SQL that dbt is running?
+To check out the SQL that dbt is running, you can look in:
+dbt Core:
+    The target/compiled/ directory for compiled select statements
+    The target/run/ directory for compiled create statements
+    The logs/dbt.log file for verbose logging.
+
+Q. Which SQL dialect should I write my models in? Or which SQL dialect does dbt use?
+dbt runs SQL in your own warehouse — your data is not processed outside of your warehouse.
+Your models just use the SQL dialect of your own database.
+When dbt wraps your select statements in the appropriate DDL or DML, it will execute those statements on your warehouse.
+
+
+==============================================
+Example of model configuration :-
+
+models:
+  jaffle_shop: # this matches the `name:`` config
+    +materialized: view # this applies to all models in the current project
+    marts:
+      +materialized: table # this applies to all models in the `marts/` directory
+      marketing:
+        +schema: marketing # this applies to all models in the `marts/marketing/`` directory
+
+
+URL => https://docs.getdbt.com/docs/build/sql-models?version=1.11

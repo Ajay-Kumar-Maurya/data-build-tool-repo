@@ -1,0 +1,13 @@
+dbt_data_modeling:
+  outputs:
+    dev:
+      catalog: dbt_catalog
+      host: dbc-43e2755f-cb94.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/8093c554d38eab47
+      schema: default
+      timeout_seconds: 300
+      threads: 1
+      token: <databricks_token_here>
+      type: databricks
+      log_level: debug
+  target: dev

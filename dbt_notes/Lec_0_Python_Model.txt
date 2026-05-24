@@ -1,0 +1,7 @@
+
+
+I will simply do pip install dbt- core and dbt-databricks and  it should work.
+
+================ Adding DBT with databricks ==========================
+i have one doubt. after creating models in dbt, how do we use them databricks workflows? I have created a dbt project, i don't know how to add it to my databricks workflow. Do I need to download dbt-core or it is already installed on my compute?
+or i need to genrate sql from dbt and manually place them in my databricks and execute them using sql warehouse?

@@ -1,0 +1,24 @@
+models:
+  - name: my_python_model6
+    config:
+      submission_method: workflow_job
+      packages:
+        - 'pandas==2.0.3'
+        - 'holidays'
+
+      python_job_config:
+        name: workflow_job_for_dbt_model
+
+        additional_task_settings: { "task_key": "my_dbt_task" }
+
+        # Define tasks to run before/after the model
+        # This example assumes you have already uploaded a notebook to /my_notebook_path to perform optimize and vacuum
+        post_hook_tasks:
+          [
+            {
+              "depends_on": [{ "task_key": "my_dbt_task" }],
+              "task_key": "OPTIMIZE_AND_VACUUM",
+              "notebook_task":
+                { "notebook_path": "/my_notebook_path", "source": "WORKSPACE" },
+            },
+          ]

@@ -1,0 +1,25 @@
+DBT Framework =>
+The dbt framework is composed of a language and an engine:
+a) dbt language
+    The dbt language is the code you write in your dbt project
+        — SQL select statements, Jinja templating, YAML configs, tests, and more.
+b) dbt engine
+    The dbt engine compiles your project, executes your transformation graph, and produces metadata.
+    dbt supports two engines which you can use depending on your needs:
+        — The dbt Core engine, which renders Jinja and runs your models.
+            dbt Core is the open-source, Python-based engine.
+        — The dbt Fusion engine, which goes beyond Jinja rendering to statically analyze your SQL
+        It validates syntax and logic before your SQL is sent to the database (saving compute resources), and supports LSP features.
+        The dbt Fusion engine is a Rust-based engine. It is not open source and this engine is available on dbt-cloud.
+        LSP (Language Server Protocol) is only available in dbt fusion. It provides extra feature for development like CTE preview, hover info, error highlighting.
+
+Note :-
+LSP is purely a developer experience layer that provides autocomplete and validation in the editor.
+dbt Fusion, however, is a new engine that improves parsing, compilation, and execution performance.
+It doesn’t add new transformation features, but it makes existing dbt workflows faster and more efficient.
+
+Fusion is an execution engine improvement on top of dbt.
+Fusion can be used to enhance performance and developer experience.
+
+
+First learn dbt-core, then explore dbt-fusion. DBT Fusion has only changed its internal working like parsing, compilation etc.

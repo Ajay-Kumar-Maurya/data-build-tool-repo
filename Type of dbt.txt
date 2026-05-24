@@ -1,0 +1,11 @@
+There are 3 types of dbt available on the market.
+1) DBT Fusion [version=2.0]
+2) DBT Platform [Formerly, DBT Cloud] [version=1.12]
+3) DBT Core [version=1.11]
+
+They have different APIs. They work on different version.
+What I can learn, DBT Core.
+
+Before reading documentation of DBT, select which version of dbt you are using.
+
+Check your DBT version using `dbt --version`

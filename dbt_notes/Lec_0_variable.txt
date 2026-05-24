@@ -1,0 +1,47 @@
+Variable :-
+There are two ways you can assign value to variable.
+a) In the dbt_project.yml file
+b) On the command line
+
+you can only scope vars to:
+    - global : variable will be accessible to every-where.
+    - project :  variable will only be accessible to resources in your dbt project.
+    - package :  variable will only be accessible to resources in the specified package.
+
+
+Sample yml for defining variable :-
+
+vars:
+  # global scoped variable
+  start_date: '2016-06-01'
+
+  # project scoped variable
+  <your-dbt-project-name>:
+    platforms: ['web', 'mobile']
+
+  # package scoped variable
+  <package-name>:
+    app_ids: ['marketing', 'app', 'landing-page']
+
+
+-----------------------------------------------------------------------
+| Key type                                   | Meaning                |
+| ------------------------------------------ | ---------------------- |
+| top-level key (not a project/package name) | global variable        |
+| project name                               | scoped to that project |
+| package name                               | scoped to that package |
+-----------------------------------------------------------------------
+
+Note :-
+You cannot scope vars to arbitrary resource types like,
+    - specific models
+    - specific folders
+    - specific macros
+
+
+
+===========================================================================
+Using Variable =>
+To retrieve a variable inside a model, hook, or macro, use the var() function.
+The var() function returns the value defined in your project or passed using --vars, based on precedence.
+

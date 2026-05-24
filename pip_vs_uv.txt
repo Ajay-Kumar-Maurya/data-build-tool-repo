@@ -1,0 +1,28 @@
+pip =>
+Old Python Package Manager
+Already available once you install Python
+
+UV =>
+New Python Package Manager
+It is not available by default.
+We can install it using `pip install uv`
+
+Create Virtual Environment Using `UV` =>
+Step 1:- Navigate to the root of your project folder
+Step 2:- uv init
+Step 3:- uv sync
+Step 4:- .venv\Scripts\activate     [Activate Virtual Environment]
+Step 4:- Done!!
+
+Install Package Using `uv` =>
+uv add <package_name>
+
+Uninstall Package Using `uv` =>
+uv remove <package_name>
+
+Generate requirements.txt file using `uv` =>
+uv pip freeze > requirements.txt
+
+Install Packages using requirements.txt file =>
+uv add -r requirements.txt
+

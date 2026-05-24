@@ -1,0 +1,16 @@
+Ctrl + T => Open Quick Access Dialog Box
+Ctrl + Shift + P => Command Palette
+Ctrl + J => Open Terminal
+
+Ctrl + Shift + E => Show/Hide Left File Explorer Sidebar
+Ctrl + Shift + I => Activate AI ChatBox
+Ctrl + Alt + B => Show/Hide Right Sidebar
+Ctrl + , => Open Settings
+
+
+Q. How to show Hidden folder in VS Code File Explorer?
+Step 1:- Open Settings [Ctrl + Comma]
+Step 2:- Type "exclude"
+Step 3:- Click on cross icon for `**/.git` to show hidden .git folder
+Step 4:- Done!!
+[Remove all the patterns, if you want to show all type of hidden files.]

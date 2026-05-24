@@ -1,0 +1,39 @@
+dbt_project.yml =>
+    It helps Python to recognise a dbt project.
+    It is used to specify project level configuration.
+
+In DBT, we can specify configurations at 3 places.
+a) dbt_project.yml  [Project Level]
+b) random_file_name.yml   [Component Level or Folder Level]
+c) Inside sql or python file [Block Level or File Level]
+
+Priority =>
+Profile Level < Project Level < Component Level < Block Level
+
+When we run `dbt run` command, dbt exectues sql files from model folder.
+It doesn't execute configuration file. configuration file only specifies config details.
+
+What type of configuration we specify?
+a) materialization :- What type of view you want
+b) schema :- which schema do you want to use for your object
+c) catalog :- which catalog do you want to use for your object
+
+Note :- We need to specify configuration only for model being created, not for model being referenced.
+Because, before referencing to somethings, that things must exist.
+For reference object, we specify config for that object while creating model of that.
+
+===================================
+List all models dbt is detecting =>
+    dbt ls
+
+Q. How dbt resolves this?
+dbt:
+    scans all .sql files in models/
+    assigns each a model name = filename
+
+
+
+Resources =>
+https://docs.getdbt.com/reference/define-configs
+https://docs.getdbt.com/docs/build/custom-schemas [By default, dbt adds default prefix at our schema]
+https://docs.getdbt.com/docs/build/custom-schemas?version=1.12#how-does-dbt-generate-a-models-schema-name

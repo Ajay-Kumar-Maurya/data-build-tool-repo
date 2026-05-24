@@ -1,0 +1,16 @@
+While reading official documentation, check your dbt version.
+DBT Fusion [Version 2]
+DBT Cloud [Version 1.12]
+DBT Core [Version 1.11]
+
+Project Config =>
+    https://docs.getdbt.com/category/project-configs
+
+Platform-specific config =>
+    a) Databricks Config =>
+        https://docs.getdbt.com/reference/resource-configs/databricks-configs
+    b) Snowflake Config =>
+        https://docs.getdbt.com/reference/resource-configs/snowflake-configs
+
+
+

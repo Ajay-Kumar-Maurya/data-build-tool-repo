@@ -1,0 +1,49 @@
+Scenario :-
+You are working on a Python project where all dependencies are installed inside a virtual environment using venv.
+Your application needs to use environment variables in the code.
+How would you manage environment variables in this setup?
+Would you set them in the local machine’s system environment, or is there a better approach to keep them isolated at the project level?
+Also, how would you ensure that all required environment variables are consistently available during deployment so that nothing is missed?
+
+Solution :-
+When working on a Python project inside a virtual environment (venv), you need to use environment variables (e.g., API keys, DB configs).
+Setting them directly in your system (PC) environment is risky because:
+    - They are not portable across machines
+    - Easy to forget during deployment
+    - Not tracked within the project
+
+Steps :-
+1. Use a .env file
+    Create a .env file in your project root:
+        API_KEY=abc123
+        DB_HOST=localhost
+        DEBUG=True
+
+2. Prevent secrets from being committed
+    Add to .gitignore:
+        .env
+
+2. Load variables using python-dotenv
+    Install:
+        pip install python-dotenv
+
+3. Read environment variables using dotenv module
+    from dotenv import load_dotenv
+    import os
+
+    load_dotenv()
+    api_key = os.getenv("API_KEY")
+
+4. Create a template file and specify environment variable names only, when sharing it to someone.
+    Example:
+        API_KEY=
+        DB_HOST=
+        DEBUG=
+
+Advantage of using dotenv =>
+a) Keep environment variables project-specific
+    Do NOT rely on system-wide environment variables
+    .env keeps config isolated to your project
+b) Use .env + python-dotenv for local development, and avoid storing environment variables directly in your system
+c) It ensures portability and reliability.
+d) Share required variables safely

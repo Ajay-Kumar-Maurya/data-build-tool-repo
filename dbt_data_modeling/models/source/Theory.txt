@@ -1,0 +1,11 @@
+Source folder is used to maintain source related data in yml files.
+Creating this folder is not mandatory. But, it is good practice to have it.
+
+It is used to specify source details for raw tables.
+
+At raw layer, we don't generate data. There is always a source that sends data to raw layer.
+This yml file is used to represent that source data in Lineage. [VVM]
+
+Official Documentation :- [Add sources to your DAG]
+    https://docs.getdbt.com/docs/build/sources
+

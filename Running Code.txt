@@ -1,0 +1,6 @@
+dbt run => runs everything
+dbt run --select model_name => runs model [current standard]
+dbt run --model model_name => runs model [legacy / deprecated-ish]
+
+dbt run-operation macro-file-name => runs macro file    [Error, this is not how dbt works]
+dbt run-operation macro-name => runs macro file [You need to specify macro name insteade of file name.]

@@ -1,0 +1,9 @@
+sources:
+  - name: source_for_dbt_raw
+    database: dbt_catalog  
+    schema: dbt_source
+    tables:
+      - name: order
+      - name: customer
+      - name: product
+      - name: sales
